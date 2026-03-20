@@ -1153,16 +1153,16 @@ foreach($drawResult as $dr){
             if ($gId != '101D' && $gId != 'FLDF' && $gId != 'FLBF' && $gId != 'ILI' && $gId != 'ILJ' && $gId != 'CTCW' && $gId != 'CTDW' && $gId != 'INDF' && $gId != 'INCF' && $gId != 'MSCF' && $gId != 'MSDF' && $gId != 'NJDF' && $gId != 'NJCF' && $gId != 'NCCF' && $gId != 'NCDF' && $gId != 'PADW' && $gId != 'PACW' && $gId != 'SCDF' && $gId != 'SCCF' && $gId != 'TNDW' && $gId != 'TNBW' && $gId != 'TNFW' && $gId != 'TXBF' && $gId != 'TXMF' && $gId != 'TXLF' && $gId != 'TXDF' && $gId != 'VACF' && $gId != 'VADF' && $gId != 'CTAW' && $gId != 'CTBW' && $gId != 'FLAF' && $gId != 'FLCF' && $gId != 'ILH' && $gId != 'ILG' && $gId != 'INBF' && $gId != 'INAF' && $gId != 'MSAF' && $gId != 'MSBF' && $gId != 'NCBF' && $gId != 'NCAF' && $gId != 'NJBF' && $gId != 'NJAF' && $gId != 'PABW' && $gId != 'PAAW' && $gId != 'SCBF' && $gId != 'SCAF' && $gId != 'TNCW' && $gId != 'TNAW' && $gId != 'TNEW' && $gId != 'TXCF' && $gId != 'TXKF' && $gId != 'TXJF' && $gId != 'TXAF' && $gId != 'VAAF' && $gId != 'VABF'  && $gId != 'PAFW' && $gId != 'PAEW' && $gId != 'FLGF' && $gId != 'FLHF' && $gId != 'FLFF' && $gId != 'FLEF' && $gId != 'PAGW' && $gId != 'PAHW' && $gId != 'NJG' && $gName != 'Evening 3 Double' && $gName != 'Pick 4 Day Wild') {
                 
 echo '<div class="resultWrap lottery-tile">'; // added lottery-tile for unified SKAI card styling
-echo '<h2>'.$gName.'</h2>';
+echo '<h2>'.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').'</h2>';
 /** SET IMAGE CLICKABLE LINK **/
 if($gId === '101'){
-echo '<a title="View '.$stName.' '.$gName.' Results & Analysis" href="/powerball-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
+echo '<a title="View '.htmlspecialchars($stName, ENT_QUOTES, 'UTF-8').' '.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').' Results & Analysis" href="/powerball-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
 }else if($gId === '113'){
-echo '<a title="View '.$stName.' '.$gName.' Results & Analysis" href="/megamillions-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
+echo '<a title="View '.htmlspecialchars($stName, ENT_QUOTES, 'UTF-8').' '.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').' Results & Analysis" href="/megamillions-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
 }else{
-echo '<a title="View '.$stName.' '.$gName.' Results & Analysis" href="/all-us-lotteries/results-analysis?st='.rawurlencode($stAbrev).'&stn='.rawurlencode($stName).'&gm='.rawurlencode($gName).'&gmCode='.rawurlencode($gId).'">';
+echo '<a title="View '.htmlspecialchars($stName, ENT_QUOTES, 'UTF-8').' '.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').' Results & Analysis" href="/all-us-lotteries/results-analysis?st='.rawurlencode($stAbrev).'&stn='.rawurlencode($stName).'&gm='.rawurlencode($gName).'&gmCode='.rawurlencode($gId).'">';
 }
-echo '<img class="lotto-logo" src="'.$gPhoto.'" alt="'.$stName.' '.$gName.'" loading="lazy" decoding="async" width="180" height="60">';
+echo '<img class="lotto-logo" src="'.htmlspecialchars($gPhoto, ENT_QUOTES, 'UTF-8').'" alt="'.htmlspecialchars($stName, ENT_QUOTES, 'UTF-8').' '.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').'" loading="lazy" decoding="async" width="180" height="60">';
 echo '</a>';
                 
                 /** POWERBALL RESULTS **/
@@ -1251,7 +1251,7 @@ echo '</a>';
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span><br /><span class="pplay">Cash Ball: <span class="circlesFb">'.$posSix.'</span></span></p>';
                 
 /** Millionaire For Life GAMES **/
-} else if ($gId === '145' || $stAbrev === 'ky') {
+} else if ($gId === '145' && $stAbrev === 'ky') {
 
     echo '<p class="lstResult">Last Result: ' . date('m-d-Y', strtotime($dDate)) . '<br /><br />'
         . '<span class="circles">' . $posOne . '</span>'
@@ -1345,8 +1345,13 @@ echo '</a>';
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span></p>';
                     
                 
+                /** TX2 for Texas - dedicated handler **/
+                }else if($gId === 'TX2' && $stAbrev === 'tx'){
+                    
+                    echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span></p>';
+                    
                 /** (STRAIGHT 5) Fantasy 5, Natural State Jackpot, Cash 5, DC 5 Midday, DC 5 Evening, Georgia FIVE Midday, Georgia FIVE Evening, Idaho Cash, 5 Star Draw, Weekly Grand, LuckyDay Lotto Midday, LuckyDay Lotto Evening, Easy 5, MassCash, Gimme 5, World Poker Tour, Poker Lotto, Gopher 5, NORTH5, Show Me Cash, Montana Cash, Roadrunner Cash, Take 5 Midday, Take 5 Evening, Rolling Cash 5, Treasure Hunt, Dakota Cash, Hit 5, Badger 5 Cowboy Draw GAMES **/
-                }else if($gName === 'Fantasy 5' || $gName === 'Fantasy 5 Evening' || $gName === 'Fantasy 5 Midday' || $gName === 'Natural State Jackpot' || ($gName === 'Cash 5' && $stAbrev != 'nj') || ($gName === 'Cash 5' && $stAbrev != 'nc') || ($gId === 'TX2' && $stAbrev != 'tx') || $gName === 'DC 5 Midday' || $gName === 'DC 5 Evening' || $gName === 'Georgia FIVE Midday' || $gName === 'Georgia FIVE Evening' || $gName === 'Idaho Cash' || $gName === '5 Star Draw' || $gName === 'Weekly Grand' || $gName === 'LuckyDay Lotto Midday' || $gName === 'LuckyDay Lotto Evening' || $gName === 'Easy 5' || $gName === 'MassCash' || $gName === 'Gimme 5' || $gName === 'World Poker Tour' || $gName === 'Poker Lotto' || $gName === 'Gopher 5' || $gName === 'NORTH5' || $gName === 'Show Me Cash' || $gName === 'Montana Cash' || $gName === 'Roadrunner Cash' || $gName === 'Take 5 Midday' || $gName === 'Take 5 Evening' || $gName === 'Rolling Cash 5' || $gName === 'Treasure Hunt' || $gName === 'Dakota Cash' || $gName === 'Hit 5' || $gName === 'Badger 5' || $gName === 'Cowboy Draw' || $gName === 'DC 5 7:50PM' || $gName === 'DC 5 1:50PM'){
+                }else if($gName === 'Fantasy 5' || $gName === 'Fantasy 5 Evening' || $gName === 'Fantasy 5 Midday' || $gName === 'Natural State Jackpot' || ($gName === 'Cash 5' && $stAbrev != 'nj' && $stAbrev != 'nc') || $gId === 'TX2' || $gName === 'DC 5 Midday' || $gName === 'DC 5 Evening' || $gName === 'Georgia FIVE Midday' || $gName === 'Georgia FIVE Evening' || $gName === 'Idaho Cash' || $gName === '5 Star Draw' || $gName === 'Weekly Grand' || $gName === 'LuckyDay Lotto Midday' || $gName === 'LuckyDay Lotto Evening' || $gName === 'Easy 5' || $gName === 'MassCash' || $gName === 'Gimme 5' || $gName === 'World Poker Tour' || $gName === 'Poker Lotto' || $gName === 'Gopher 5' || $gName === 'NORTH5' || $gName === 'Show Me Cash' || $gName === 'Montana Cash' || $gName === 'Roadrunner Cash' || $gName === 'Take 5 Midday' || $gName === 'Take 5 Evening' || $gName === 'Rolling Cash 5' || $gName === 'Treasure Hunt' || $gName === 'Dakota Cash' || $gName === 'Hit 5' || $gName === 'Badger 5' || $gName === 'Cowboy Draw' || $gName === 'DC 5 7:50PM' || $gName === 'DC 5 1:50PM'){
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span></p>';
                     
@@ -1391,50 +1396,70 @@ echo '</a>';
                 }else if($gId === 'FLF'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLFF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLFF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><br /></p>';
-                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                }else if($gId === 'FLE'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLEF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLEF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><br /></p>';
-                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                }else if($gId === 'PAG'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PAGW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PAGW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><br /></p>';
-                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                }else if($gId === 'PAH'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PAHW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PAHW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><br /></p>';
-                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
    
@@ -1444,54 +1469,74 @@ echo '</a>';
                 }else if($gId === 'CTA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'CTAW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'CTAW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                  }else if($gId === 'CTB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'CTBW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'CTBW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                   }else if($gId === 'FLA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
          
          
                 
                   }else if($gId === 'FLC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLCF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLCF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1499,14 +1544,19 @@ echo '</a>';
                   }else if($gId === '121'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'ILH' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'ILH' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1514,14 +1564,19 @@ echo '</a>';
                   }else if($gId === '120'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'ILG' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'ILG' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1529,14 +1584,19 @@ echo '</a>';
                   }else if($gId === 'INB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'INBF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'INBF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1544,14 +1604,19 @@ echo '</a>';
                   }else if($gId === 'INA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'INAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'INAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1559,14 +1624,19 @@ echo '</a>';
                   }else if($gId === 'MSA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'MSAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'MSAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1574,14 +1644,19 @@ echo '</a>';
                   }else if($gId === 'MSB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'MSBF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'MSBF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1589,14 +1664,17 @@ echo '</a>';
                   }else if($gId === 'NCB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NCBF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NCBF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1604,14 +1682,17 @@ echo '</a>';
                   }else if($gId === 'NCA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NCAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NCAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1619,14 +1700,19 @@ echo '</a>';
                   }else if($gId === 'NJB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NJBF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NJBF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1634,14 +1720,19 @@ echo '</a>';
                   }else if($gId === 'NJA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NJAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NJAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1649,14 +1740,19 @@ echo '</a>';
                   }else if($gId === 'PAB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PABW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PABW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1664,14 +1760,19 @@ echo '</a>';
                   }else if($gId === 'PAA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PAAW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PAAW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1679,14 +1780,19 @@ echo '</a>';
                   }else if($gId === 'SCB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'SCBF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'SCBF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1694,14 +1800,19 @@ echo '</a>';
                   }else if($gId === 'SCA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'SCAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'SCAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1709,14 +1820,19 @@ echo '</a>';
                   }else if($gId === 'TNC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TNCW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TNCW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1724,14 +1840,19 @@ echo '</a>';
                   }else if($gId === 'TNA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TNAW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TNAW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1739,14 +1860,19 @@ echo '</a>';
                   }else if($gId === 'TNE'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TNEW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TNEW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1754,14 +1880,19 @@ echo '</a>';
                   }else if($gId === 'TXC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXCF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXCF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1769,14 +1900,19 @@ echo '</a>';
                   }else if($gId === 'TXK'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXKF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXKF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1784,14 +1920,19 @@ echo '</a>';
                   }else if($gId === 'TXJ'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXJF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXJF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1799,14 +1940,19 @@ echo '</a>';
                   }else if($gId === 'TXA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1814,14 +1960,19 @@ echo '</a>';
                   }else if($gId === 'VAA'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'VAAF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'VAAF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
          
@@ -1829,14 +1980,19 @@ echo '</a>';
                   }else if($gId === 'VAB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'VABF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'VABF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult"> Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
    
@@ -1845,79 +2001,109 @@ echo '</a>';
                 }else if($gId === 'FLD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLDF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLDF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                 }else if($gId === 'FLB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLBF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLBF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
 
 
                 }else if($gId === '122'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'ILI' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'ILI' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                 }else if($gId === '123'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'ILJ' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'ILJ' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                 
                  }else if($gId === 'CTC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'CTCW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'CTCW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Play4 Day Wild: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Play4 Day Wild: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                }else if($gId === 'CTD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'CTDW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'CTDW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Wild Ball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                 
 }else if($gId === 'IND'){
@@ -1943,259 +2129,324 @@ echo '</a>';
     echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
       
 
-}else if($gId === 'INB'){
-
-    $db = Factory::getDbo();
-    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
-    $qState = $db->quote($stName);
-    $sqlfb = "SELECT `draw_results`
-              FROM `$dbCol`
-              WHERE `stateprov_name` = $qState
-                AND `game_id` = 'INBF'
-                AND DATE(`draw_date`) = $qDate
-              ORDER BY `id` DESC
-              LIMIT 1";
-    $db->setQuery($sqlfb);
-    $db->execute();
-
-    $fbRaw    = (string) $db->loadResult();
-    $fbResult = preg_replace('/\D+/', '', $fbRaw);
-
-    echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
-
-
-               
                 }else if($gId === 'INC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'INCF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'INCF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                
                 }else if($gId === 'MSC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'MSCF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'MSCF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                
                 }else if($gId === 'MSD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'MSDF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'MSDF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                 }else if($gId === 'NJD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NJDF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NJDF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                    }else if($gId === 'NJC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NJCF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NJCF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'NCC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NCCF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NCCF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'NCD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'NCDF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'NCDF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'PAD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PADW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PADW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                    }else if($gId === 'PAC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PACW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PACW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'SCD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'SCDF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'SCDF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
                    }else if($gId === 'SCC'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'SCCF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'SCCF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'TND'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TNDW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TNDW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'TNB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TNBW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TNBW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'TNF'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TNFW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TNFW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
 
                    }else if($gId === 'TXB'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXBF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXBF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'TXM'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXMF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXMF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'TXL'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXLF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXLF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'TXD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'TXDF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'TXDF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
 }else if($gId === 'VAC'){
@@ -2220,60 +2471,6 @@ echo '</a>';
     echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
 
 
-}else if($gId === 'NCA'){ // NC Pick 3 (Day) -> NCAF
-    $db = Factory::getDbo();
-    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
-    $qState = $db->quote($stName);
-    $sqlfb = "SELECT `draw_results`
-              FROM `$dbCol`
-              WHERE `stateprov_name` = $qState
-                AND `game_id` = 'NCAF'
-                AND DATE(`draw_date`) = $qDate
-              ORDER BY `id` DESC
-              LIMIT 1";
-    $db->setQuery($sqlfb);
-    $db->execute();
-    $fbRaw    = (string) $db->loadResult();
-    $fbResult = preg_replace('/\D+/', '', $fbRaw);
-    echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
-
-}else if($gId === 'NCB'){ // NC Pick 3 (Eve) -> NCBF
-    $db = Factory::getDbo();
-    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
-    $qState = $db->quote($stName);
-    $sqlfb = "SELECT `draw_results`
-              FROM `$dbCol`
-              WHERE `stateprov_name` = $qState
-                AND `game_id` = 'NCBF'
-                AND DATE(`draw_date`) = $qDate
-              ORDER BY `id` DESC
-              LIMIT 1";
-    $db->setQuery($sqlfb);
-    $db->execute();
-    $fbRaw    = (string) $db->loadResult();
-    $fbResult = preg_replace('/\D+/', '', $fbRaw);
-    echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><br /></p>';
-    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
-
-}else if($gId === 'NCD'){ // NC Pick 4 (Eve) -> NCDF
-    $db = Factory::getDbo();
-    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
-    $qState = $db->quote($stName);
-    $sqlfb = "SELECT `draw_results`
-              FROM `$dbCol`
-              WHERE `stateprov_name` = $qState
-                AND `game_id` = 'NCDF'
-                AND DATE(`draw_date`) = $qDate
-              ORDER BY `id` DESC
-              LIMIT 1";
-    $db->setQuery($sqlfb);
-    $db->execute();
-    $fbRaw    = (string) $db->loadResult();
-    $fbResult = preg_replace('/\D+/', '', $fbRaw);
-    echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
-
 
 
 
@@ -2284,41 +2481,56 @@ echo '</a>';
                    }else if($gId === 'VAD'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'VADF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'VADF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
 
                    }else if($gId === 'FLH'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLHF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLHF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                    }else if($gId === 'FLG'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'FLGF' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'FLGF' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span><br /></p>';
-                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Fireball: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
 
@@ -2326,14 +2538,19 @@ echo '</a>';
                    }else if($gId === 'PAE'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PAEW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PAEW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span><br /></p>';
-                    echo '<p class="lstResult">Wild : <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Wild : <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
 
@@ -2341,28 +2558,38 @@ echo '</a>';
                    }else if($gId === 'PAF'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = 'PAFW' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = 'PAFW' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span><br /></p>';
-                    echo '<p class="lstResult">Wild: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">Wild: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 
 
                   /** Oscar T Lotto America joining with All Star Bonus  **/
                 /**   }else if($gName === 'Lotto America' && $gId === '135'){
                     
                     $db = Factory::getDbo();
-                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = '$stName' AND `game_id` = '136' ORDER BY `draw_date` DESC LIMIT 1";
+                    $qDate  = $db->quote(date('Y-m-d', strtotime($dDate)));
+                    $qState = $db->quote($stName);
+                    $sqlfb = "SELECT `draw_results` FROM `$dbCol` WHERE `stateprov_name` = $qState AND `game_id` = '136' AND DATE(`draw_date`) = $qDate ORDER BY `id` DESC LIMIT 1";
                     $db->setQuery($sqlfb);
                     $db->execute();
                     
-                    $fbResult = $db->loadResult();
+                    $fbRaw    = (string) $db->loadResult();
+
+                    
+                    $fbResult = preg_replace('/\D+/', '', $fbRaw);
                     
                     echo '<p class="lstResult">Last Result: '.date('m-d-Y',strtotime($dDate)).'<br /><br /><span class="circles">'.$posOne.'</span><span class="circles">'.$posTwo.'</span><span class="circles">'.$posThree.'</span><span class="circles">'.$posFour.'</span><span class="circles">'.$posFive.'</span><br /><span class="pplay">Star Ball:  <span class="circlesFb">'.$posSix.'</span></span></p>';
-                    echo '<p class="lstResult">All Star Bonus: <span class="circlesPb">'.$fbResult.'</span><br /></p>';
+                    echo '<p class="lstResult">All Star Bonus: <span class="circlesPb">'.htmlspecialchars($fbResult, ENT_QUOTES, 'UTF-8').'</span><br /></p>';
                 **/
 
  
@@ -2403,11 +2630,11 @@ if($nJackpot != '' && $nJackpot > '0' && $nJackpot != 'n/a'){
 /** SET RESULTS AND ANALYSIS LINK ? wrapped in lotto-actions for SKAI tile layout **/
 echo '<div class="lotto-actions">';
 if($gId === '101'){
-echo '<a title="View '.$stName.' '.$gName.' Results & Analysis" class="rnaBtn pbHistoryBtn" href="/powerball-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
+echo '<a title="View '.htmlspecialchars($stName, ENT_QUOTES, 'UTF-8').' '.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').' Results & Analysis" class="rnaBtn pbHistoryBtn" href="/powerball-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
 }else if($gId === '113'){
-echo '<a title="View '.$stName.' '.$gName.' Results & Analysis" class="rnaBtn pbHistoryBtn" href="/megamillions-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
+echo '<a title="View '.htmlspecialchars($stName, ENT_QUOTES, 'UTF-8').' '.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').' Results & Analysis" class="rnaBtn pbHistoryBtn" href="/megamillions-winning-numbers-analysis-tools?stn='.rawurlencode($stName).'">';
 }else{
-echo '<a title="View '.$stName.' '.$gName.' Results & Analysis" class="rnaBtn pbHistoryBtn" href="/all-us-lotteries/results-analysis?st='.rawurlencode($stAbrev).'&stn='.rawurlencode($stName).'&gm='.rawurlencode($gName).'&gmCode='.rawurlencode($gId).'">';
+echo '<a title="View '.htmlspecialchars($stName, ENT_QUOTES, 'UTF-8').' '.htmlspecialchars($gName, ENT_QUOTES, 'UTF-8').' Results & Analysis" class="rnaBtn pbHistoryBtn" href="/all-us-lotteries/results-analysis?st='.rawurlencode($stAbrev).'&stn='.rawurlencode($stName).'&gm='.rawurlencode($gName).'&gmCode='.rawurlencode($gId).'">';
 }
 
 echo 'AI Lottery Predictions';
